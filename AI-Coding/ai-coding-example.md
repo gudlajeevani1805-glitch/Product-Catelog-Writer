@@ -1,67 +1,64 @@
-# AI Coding – Product Catalogue Description Writer
+# AI Coding Example – Product Catalogue Description Writer
 
-## 1. Objective
+## 1. Project Overview
+The Product Catalogue Description Writer uses Generative AI to generate product titles, descriptions, and keywords based on user-provided product information.
 
-To demonstrate how AI assistance was used during the development and debugging of the Product Catalogue Description Writer application.
+## 2. AI Coding Implementation
 
-## 2. Technologies Used
+The project uses Python and the Groq API to generate structured product content.
 
-- Python
-- Streamlit
-- Pandas
-- Groq API
-- GitHub
-
-## 3. AI-Assisted Coding
-
-AI assistance was used to understand and develop Python code for the Streamlit application.
-
-Example: Sending a request to the Groq API to generate product content.
+### Actual Code Approach
 
 ```python
-from groq import Groq
-import os
-
-client = Groq(
-    api_key=os.getenv("GROQ_API_KEY")
-)
-
-MODEL_NAME = "openai/gpt-oss-120b"
-
 response = client.chat.completions.create(
     model=MODEL_NAME,
     messages=[
         {
+            "role": "system",
+            "content": (
+                "Generate product catalogue content. "
+                "Follow the supplied JSON schema exactly. "
+                "Do not include Markdown or additional text."
+            )
+        },
+        {
             "role": "user",
-            "content": "Generate product content."
+            "content": prompt
         }
     ],
-    temperature=0.2
+    temperature=0.2,
+    max_completion_tokens=1500,
+    response_format={
+        "type": "json_schema",
+        "json_schema": {
+            # Project's defined product description schema
+        }
+    }
 )
-
-print(response.choices[0].message.content)
 ```
 
-## 4. Bug Identified
+*Note: This is a shortened representation of the actual implementation. The complete JSON schema is defined in app.py.*
 
-**Problem:** The previously used model name `llama-3.3-70b-versatile` was no longer accessible through the API.
+## 3. Bug Identified and Fixed
 
-**Error:** The application could not successfully generate content using the unavailable model.
+During development, the initially selected Groq model was no longer accessible.
 
-## 5. Bug Fix
-
-The model configuration was updated to use the available model:
+### Fix
+Updated the model configuration to:
 
 `openai/gpt-oss-120b`
 
-The application was tested again to verify that the AI content generation feature worked.
+This helped restore AI content generation.
 
-## 6. Result
+## 4. Testing
+- Tested the application using product information.
+- Verified AI-generated product content.
+- Checked title, description and keyword generation.
+- Confirmed that the application runs successfully.
 
-- Resolved the model availability issue.
-- Restored AI content generation.
-- Successfully tested the Generate Product Content feature.
-
-## 7. Learning Outcome
-
-I learned how to use AI assistance for Python development, understand API-related errors, update model configurations and test an AI-powered application.
+## 5. Learning Outcomes
+- Learned how to integrate an AI API with Python.
+- Understood system and user prompts.
+- Learned structured JSON output.
+- Practised debugging and model configuration.
+- Improved understanding of AI-powered application development.
